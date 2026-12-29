@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
-import { events } from "@/lib/events";
+// import { events } from "@/lib/events";
+import { getData } from "@/lib/api";
 
 const heading = "text-3xl font-extrabold text-primary";
 
@@ -11,24 +12,10 @@ const features = [
   ["Stay organised", "Keep track of what you created and what you joined."],
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const events = await getData("/events?limit=6").catch(() => []);
   return (
     <>
-      {/* <section className="bg-primary text-primary-content">
-        <div className="mx-auto max-w-6xl px-4 py-20">
-          <h1 className="max-w-2xl text-4xl font-extrabold sm:text-5xl">
-            Lend a hand to your neighbourhood
-          </h1>
-          <p className="mt-4 max-w-xl">
-            Find clothes drives, cleanups and tree plantations near you, or start your own.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/events" className="btn btn-secondary">Browse events</Link>
-            <Link href="/create-event" className="btn btn-outline">Create event</Link>
-          </div>
-        </div>
-      </section> */}
-
       <section className="bg-primary text-primary-content">
   <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
     <div>

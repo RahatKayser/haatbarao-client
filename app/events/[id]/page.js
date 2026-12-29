@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { notFound } from "next/navigation";
 import JoinButton from "@/components/JoinButton";
-import { events } from "@/lib/events";
+import { getData } from "@/lib/api";
 
 export default async function EventDetailsPage({ params }) {
   const { id } = await params;
-  const event = events.find((item) => item._id === id);
+  const event = await getData(`/events/${id}`);
   if (!event) notFound();
 
   return (
