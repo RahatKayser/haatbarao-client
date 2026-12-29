@@ -1,15 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
+import { events } from "@/lib/events";
 
 const heading = "text-3xl font-extrabold text-primary";
-
-// সাময়িক data: server তৈরি হলে API থেকে আসবে
-const events = [
-  { _id: "1", title: "Winter Clothes Distribution", eventType: "Donation", location: "Mirpur 10, Dhaka", eventDate: "2027-01-08", thumbnail: "/gallery/1.jpg" },
-  { _id: "2", title: "Blanket Distribution for the Needy", eventType: "Donation", location: "Mohammadpur, Dhaka", eventDate: "2027-01-15", thumbnail: "/gallery/2.jpg" },
-  { _id: "3", title: "Riverside Cleanup Drive", eventType: "Cleanup", location: "Rupsha Ghat, Khulna", eventDate: "2027-01-22", thumbnail: "/gallery/3.jpg" },
-];
 
 const features = [
   ["Create events", "Post a drive with its date, place and type in a few minutes."],
