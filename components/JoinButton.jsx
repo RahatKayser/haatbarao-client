@@ -2,16 +2,21 @@
 
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { authFetch } from "@/lib/auth-fetch";
 import { authClient } from "@/lib/auth-client";
 
 export default function JoinButton({ eventId }) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
-  const handleJoin = () => {
+  const handleJoin = async () => {
     if (!session) return router.push(`/login?redirect=/events/${eventId}`);
-    // server তৈরি হলে এখানে join API call বসবে
-    toast("Joining will work once the server is connected");
+    try {
+      await authFetch(`/events/${eventId}/join`, "POST");
+      toast.success("You joined this event");
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
 
   return (
