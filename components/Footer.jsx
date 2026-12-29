@@ -16,6 +16,7 @@ export default function Footer() {
           <Link href="/" className="link-hover">Home</Link>
           <Link href="/events" className="link-hover">Upcoming Events</Link>
           <Link href="/create-event" className="link-hover">Create Event</Link>
+          <Link href="/privacy" className="link-hover">Privacy Policy</Link>
         </div>
 
         <div>
