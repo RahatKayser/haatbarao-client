@@ -1,15 +1,31 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
-  // Authentication সেটআপের পর এখানে আসল ইউজার বসবে।
-  // UI পরীক্ষা করতে: { name: "Rahat", image: "https://i.pravatar.cc/80" }
-  const user = null;
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
 
-  const handleLogout = () => {
-    // পরের ধাপে BetterAuth-এর signOut বসবে
+  // Google login শেষে ফিরে এলে success toast
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("login") !== "success") return;
+    toast.success("Logged in successfully", { id: "google-login" });
+    url.searchParams.delete("login");
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }, []);
+
+  const handleLogout = async () => {
+    const { error } = await authClient.signOut();
+    if (error) return toast.error(error.message || "Logout failed");
+    toast.success("Logged out");
+    router.push("/");
   };
 
   return (
@@ -28,7 +44,9 @@ export default function Navbar() {
           </Link>
           <ThemeToggle />
 
-          {user ? (
+          {isPending ? (
+            <span className="loading loading-spinner loading-sm" />
+          ) : user ? (
             <>
               <div className="dropdown dropdown-end">
                 <div
@@ -39,7 +57,11 @@ export default function Navbar() {
                 >
                   <div className="w-10 rounded-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={user.image} alt={user.name} />
+                    <img
+                      src={user.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}`}
+                      alt={user.name}
+                      referrerPolicy="no-referrer"
+                    />
                   </div>
                 </div>
                 <ul
