@@ -1,27 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import EventForm from "./EventForm";
-import { events as demo } from "@/lib/events";
+import { authFetch } from "@/lib/auth-fetch";
 
 export default function ManageList() {
-  const [events, setEvents] = useState(demo);
+  const [events, setEvents] = useState(null);
   const [selected, setSelected] = useState(null); // { type, event }
   const close = () => setSelected(null);
 
-  // server তৈরি হলে নিচের দুটো function-এ API call বসবে
-  const update = (data) => {
-    setEvents(events.map((e) => (e._id === selected.event._id ? { ...e, ...data } : e)));
-    toast.success("Updated (demo only)");
-    close();
-  };
+  useEffect(() => {
+    authFetch("/my-events")
+      .then(setEvents)
+      .catch((error) => toast.error(error.message));
+  }, []);
 
-  const remove = () => {
-    setEvents(events.filter((e) => e._id !== selected.event._id));
-    toast.success("Deleted (demo only)");
-    close();
+  const change = async (method, data) => {
+    try {
+      await authFetch(`/events/${selected.event._id}`, method, data);
+      setEvents(await authFetch("/my-events"));
+      toast.success(method === "DELETE" ? "Event deleted" : "Event updated");
+      close();
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
+  const update = (data) => change("PATCH", data);
+  const remove = () => change("DELETE");
+
+  if (!events) return <span className="loading loading-spinner" />;
 
   return (
     <>
