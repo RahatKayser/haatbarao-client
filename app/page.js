@@ -1,69 +1,102 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import EventCard from "@/components/EventCard";
 
-export default function Home() {
+const heading = "text-3xl font-extrabold text-primary";
+
+// সাময়িক data: server তৈরি হলে API থেকে আসবে
+const events = [
+  { _id: "1", title: "Winter Clothes Distribution", eventType: "Donation", location: "Mirpur 10, Dhaka", eventDate: "2027-01-08", thumbnail: "/gallery/1.jpg" },
+  { _id: "2", title: "Blanket Distribution for the Needy", eventType: "Donation", location: "Mohammadpur, Dhaka", eventDate: "2027-01-15", thumbnail: "/gallery/2.jpg" },
+  { _id: "3", title: "Riverside Cleanup Drive", eventType: "Cleanup", location: "Rupsha Ghat, Khulna", eventDate: "2027-01-22", thumbnail: "/gallery/3.jpg" },
+];
+
+const features = [
+  ["Create events", "Post a drive with its date, place and type in a few minutes."],
+  ["Join nearby", "See upcoming events and join the ones you can attend."],
+  ["Stay organised", "Keep track of what you created and what you joined."],
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <>
+      {/* <section className="bg-primary text-primary-content">
+        <div className="mx-auto max-w-6xl px-4 py-20">
+          <h1 className="max-w-2xl text-4xl font-extrabold sm:text-5xl">
+            Lend a hand to your neighbourhood
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 max-w-xl">
+            Find clothes drives, cleanups and tree plantations near you, or start your own.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/events" className="btn btn-secondary">Browse events</Link>
+            <Link href="/create-event" className="btn btn-outline">Create event</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section> */}
+
+      <section className="bg-primary text-primary-content">
+  <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
+    <div>
+      <h1 className="text-4xl font-extrabold lg:text-5xl">
+        Lend a hand to your neighbourhood
+      </h1>
+      <p className="mt-4">
+        Find clothes drives, cleanups and tree plantations near you, or start your own.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/events" className="btn btn-secondary">Browse events</Link>
+        <Link href="/create-event" className="btn btn-outline">Create event</Link>
+      </div>
     </div>
+    <img
+      src="/banner.jpg"
+      alt="Volunteers working together"
+      className="aspect-4/3 w-full rounded-box object-cover shadow-xl"
+    />
+  </div>
+</section>
+
+      <div className="mx-auto max-w-6xl space-y-16 px-4 py-16">
+        <section>
+          <h2 className={heading}>What you can do</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {features.map(([title, text]) => (
+              <div key={title} className="rounded-box bg-base-200 p-6">
+                <h3 className="text-lg font-bold">{title}</h3>
+                <p className="mt-2">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className={heading}>Recent upcoming events</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {events.map((event) => (
+              <EventCard key={event._id} event={event} />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className={heading}>Gallery</h2>
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <img key={n} src={`/gallery/${n}.jpg`} alt={`Community service photo ${n}`} className="aspect-video w-full rounded-box object-cover" />
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-box bg-base-200 p-8 text-center">
+          <h2 className={heading}>Get event updates</h2>
+          <p className="mt-2">Subscribe to our newsletter for new drives near you.</p>
+          <div className="mx-auto mt-4 flex max-w-md flex-col gap-2 sm:flex-row">
+            <input type="email" placeholder="Your email" className="input w-full" />
+            <button type="button" className="btn btn-primary">Subscribe</button>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
