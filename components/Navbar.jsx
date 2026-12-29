@@ -68,6 +68,7 @@ export default function Navbar() {
                   tabIndex={0}
                   className="dropdown-content menu z-10 mt-2 w-52 rounded-box bg-base-200 p-2 shadow"
                 >
+                  <li><Link href="/profile">My Profile</Link></li>
                   <li><Link href="/create-event">Create Event</Link></li>
                   <li><Link href="/manage-events">Manage Events</Link></li>
                   <li><Link href="/joined-events">Joined Events</Link></li>
