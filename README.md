@@ -2,7 +2,7 @@
 
 A community platform to create, join and track social service events.
 
-**Live site:** 
+**Live site:** https://haatbarao-client.vercel.app/
 
 ## Features
 
